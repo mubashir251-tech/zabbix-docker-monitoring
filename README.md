@@ -18,38 +18,28 @@ The following diagram illustrates the AWS EC2 deployment, Docker services, monit
 
 ```mermaid
 flowchart TB
-    subgraph AWS["AWS EC2 — Ubuntu 24.04"]
-        subgraph DC["Docker Engine — Docker Compose"]
-            WEB["Zabbix Web<br/>Nginx — Port 8080"]
-            SERVER["Zabbix Server 8.0<br/>Monitoring and Triggers"]
-            DB[("MySQL 8.4<br/>Persistent Storage")]
-            AGENT["Zabbix Agent 2<br/>Docker Plugin"]
-            DOCKER["Docker Engine API<br/>Docker Socket"]
-            TEST["Monitored Containers<br/>Nginx and Zabbix Services"]
+    subgraph AWS["AWS EC2 - Ubuntu 24.04"]
+        subgraph DC["Docker Engine - Docker Compose"]
+            WEB["Zabbix Web - Nginx - Port 8080"]
+            SERVER["Zabbix Server 8.0"]
+            DB[("MySQL 8.4 - Persistent Storage")]
+            AGENT["Zabbix Agent 2 - Docker Plugin"]
+            DOCKER["Docker Engine API - Docker Socket"]
+            TEST["Monitored Containers"]
         end
-
         WEB --> SERVER
+        WEB --> DB
         SERVER --> DB
         SERVER --> AGENT
         AGENT --> DOCKER
         DOCKER --> TEST
     end
-
-    ADMIN["Administrator<br/>Web Browser"] -->|"SSH Tunnel"| WEB
+    ADMIN["Administrator - Web Browser"] -->|"SSH Tunnel"| WEB
     SERVER -->|"Problem / Recovery Events"| SMTP["Gmail SMTP"]
     SMTP --> EMAIL["Email Notifications"]
-
-    classDef monitoring fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef database fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef external fill:#dcfce7,stroke:#16a34a,color:#14532d
-
-    class WEB,SERVER,AGENT monitoring
-    class DB database
-    class ADMIN,SMTP,EMAIL external
 ```
 
 For the standalone diagram source, see [docs/architecture.mmd](docs/architecture.mmd).
-
 ## Technology Stack
 
 | Component | Technology |
