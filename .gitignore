@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+
+# Database backups and dumps
+backups/
+*.sql
+*.sql.gz
+
+# Historical configuration
+docker-compose.before-mysql84.yml
+
+# Local/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Allow the safe environment template
+!.env.example

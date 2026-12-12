@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph AWS["AWS EC2 — Ubuntu 24.04"]
+        subgraph DC["Docker Engine — Docker Compose"]
+            WEB["Zabbix Web<br/>Nginx — Port 8080"]
+            SERVER["Zabbix Server 8.0<br/>Monitoring and Triggers"]
+            DB[("MySQL 8.4<br/>Persistent Storage")]
+            AGENT["Zabbix Agent 2<br/>Docker Plugin"]
+            DOCKER["Docker Engine API<br/>Docker Socket"]
+            TEST["Monitored Containers<br/>Nginx and Zabbix Services"]
+        end
+
+        WEB --> SERVER
+        SERVER --> DB
+        SERVER --> AGENT
+        AGENT --> DOCKER
+        DOCKER --> TEST
+    end
+
+    ADMIN["Administrator<br/>Web Browser"] -->|"SSH Tunnel"| WEB
+    SERVER -->|"Problem / Recovery Events"| SMTP["Gmail SMTP"]
+    SMTP --> EMAIL["Email Notifications"]
+
+    classDef monitoring fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef database fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef external fill:#dcfce7,stroke:#16a34a,color:#14532d
+
+    class WEB,SERVER,AGENT monitoring
+    class DB database
+    class ADMIN,SMTP,EMAIL external
