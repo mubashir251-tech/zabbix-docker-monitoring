@@ -39,7 +39,6 @@ flowchart TB
     SMTP --> EMAIL["Email Notifications"]
 ```
 
-For the standalone diagram source, see [docs/architecture.mmd](docs/architecture.mmd).
 ## Technology Stack
 
 | Component | Technology |
